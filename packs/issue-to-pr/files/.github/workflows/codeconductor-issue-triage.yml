@@ -111,20 +111,22 @@ jobs:
           AI_GH_TOKEN: ${{ secrets.AI_GH_TOKEN }}
         run: |
           set -euo pipefail
-          body="$(python3 - <<'PY'
-          import hashlib, json, os
-          result=json.load(open(os.path.join(os.environ['RUNNER_TEMP'], 'codeconductor-triage.json')))
-          questions=result['questions']
-          fingerprint=hashlib.sha256(json.dumps(questions, ensure_ascii=False).encode()).hexdigest()[:16]
-          lines=['## Clarification needed', '', 'Implementation is paused until these questions are answered:', '']
-          lines += [f'{index}. {question}' for index, question in enumerate(questions, 1)]
-          lines += ['', f'<!-- codeconductor-clarification-{fingerprint} -->']
+          # Keep one clarification request per issue. Replies and edited details can still clear it.
+          existing="$(gh issue view "$ISSUE_NUMBER" --json comments --jq '
+            any(.comments[];
+              (.author.login == "github-actions" or .author.login == "github-actions[bot]") and
+              (.body | contains("<!-- codeconductor-clarification")))
+          ')"
+          if [[ "$existing" != true ]]; then
+            body="$(python3 - <<'PY'
+          import json, os
+          result = json.load(open(os.path.join(os.environ['RUNNER_TEMP'], 'codeconductor-triage.json')))
+          lines = ['## Clarification needed', '', 'These decisions are needed to proceed:', '']
+          lines += [f'{index}. {question}' for index, question in enumerate(result['questions'], 1)]
+          lines += ['', '<!-- codeconductor-clarification -->']
           print('\n'.join(lines))
           PY
-          )"
-          existing="$(gh issue view "$ISSUE_NUMBER" --json comments --jq '.comments[].body')"
-          marker="$(printf '%s' "$body" | tail -n 1)"
-          if ! grep -Fq -- "$marker" <<<"$existing"; then
+            )"
             gh issue comment "$ISSUE_NUMBER" --body "$body"
           fi
           gh issue edit "$ISSUE_NUMBER" --remove-label ai-ready --remove-label ai-ready-to-implement --add-label ai-awaiting-clarification
