@@ -1,6 +1,6 @@
 # CodeConductor by [Hackerleap](https://www.hackerleap.com)
 
-**Install proven engineering workflows in your GitHub repository.**
+**Install proven engineering workflows in your GitHub repository.** 
 
 [![One-click install to your repo](assets/one-click-install-badge.svg)](https://conductor.hackerleap.com)
 
