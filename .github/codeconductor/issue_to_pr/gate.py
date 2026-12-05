@@ -19,12 +19,12 @@ def main() -> None:
     comments = [comment["body"] for comment in issue["comments"]]
     authorized = trigger_actor in allowed
     requirements_clear = any("<!-- ai-requirements-clear -->" in body for body in comments)
-    ready = (
-        authorized
-        and "ai-ready-to-implement" in labels
-        and "ai-awaiting-clarification" not in labels
-        and requirements_clear
-    )
+    ready = all((
+        authorized,
+        "ai-ready-to-implement" in labels,
+        "ai-awaiting-clarification" not in labels,
+        requirements_clear,
+    ))
     if not authorized:
         print("The triggering user is not in AI_ALLOWED_USERS.")
     elif not ready:
