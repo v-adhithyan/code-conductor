@@ -1,4 +1,4 @@
-# CodeConductor
+# CodeConductor by [Hackerleap](https://www.hackerleap.com)
 
 **Install proven engineering workflows in your GitHub repository.**
 
@@ -10,7 +10,26 @@ The first packs are adapted from the issue and PR workflows in [Hackerleap](http
 
 https://github.com/user-attachments/assets/6de56046-cb09-4ad7-b063-4d4a740f9e3f
 
-## Install the CLI
+## One click add to your repo (Takes less than 1 min 🚀)
+
+- Go to https://conductor.hackerleap.com
+  - ![One click install home page](assets/one-click-install-homepage.png)
+- Click Continue With GitHub
+ - This will open a GitHub Oauth flow
+ - Authorize and choose the repos you want to connect with code conductor
+- Once logged in with Github
+    -  2 sections will appear
+    - Installed repositories
+        - This will show the list of repositories that contains any of the AI workflows offered by code conductor
+    - Install workflows
+        - Choose a repository
+        - Select workflow packs
+            - Select all or the ones you need
+        - Click open pull request
+        - A pull request will be opened and the pull request details will be provided below the Open pull request button. (See below pic)
+        - ![One-click install demo](assets/one-click-install-demo-1.png)
+
+## Install the CLI (DIY)
 
 Requirements: Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 
