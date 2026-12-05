@@ -2,7 +2,7 @@
 
 **Install proven engineering workflows in your GitHub repository.** 
 
-[![One-click install to your repo](assets/one-click-install-badge.svg)](https://conductor.hackerleap.com)
+[![One-click install to your repo](assets/one-click-install-badge.svg)](https://conductor.hackerleap.com/?utm_source=github&utm_medium=readme&utm_campaign=readme_install_badge)
 
 CodeConductor is a small CLI for adding reusable GitHub Actions workflows to existing or new repositories. GitHub Actions run the workflows; CodeConductor copies the selected files and shows the required setup.
 
